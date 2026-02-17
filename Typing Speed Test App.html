@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Typing Speed Test</title>
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; margin: 20px; }
+  #paragraph { border: 1px solid #ccc; padding: 15px; margin-bottom: 10px; min-height: 60px; }
+  #userInput { width: 80%; height: 100px; font-size: 16px; }
+  #results { margin-top: 20px; font-weight: bold; }
+  button { padding: 10px 20px; font-size: 16px; margin: 5px; }
+</style>
+</head>
+<body>
+
+<h1>Typing Speed Test</h1>
+<div id="paragraph">Click "Start Test" to begin!</div>
+<textarea id="userInput" placeholder="Start typing here..." disabled></textarea><br>
+<button id="startBtn">Start Test</button>
+<button id="finishBtn" disabled>Finish Test</button>
+
+<div id="results"></div>
+
+<script>
+// Sample paragraphs
+const paragraphs = [
+  "The quick brown fox jumps over the lazy dog.",
+  "Typing speed tests are a fun way to improve keyboard skills.",
+  "Practice makes perfect, so keep typing every day.",
+  "JavaScript can make web pages interactive and fun."
+];
+
+let startTime, endTime;
+
+// Function to show a random paragraph
+function showParagraph() {
+  const randomIndex = Math.floor(Math.random() * paragraphs.length);
+  const paragraph = paragraphs[randomIndex];
+  document.getElementById('paragraph').textContent = paragraph;
+}
+
+// Function to calculate WPM and errors
+function calculateResults() {
+  const userText = document.getElementById('userInput').value.trim();
+  const originalText = document.getElementById('paragraph').textContent;
+
+  const timeTaken = (endTime - startTime) / 1000 / 60; // minutes
+  const wordCount = userText === "" ? 0 : userText.split(/\s+/).length;
+  const wpm = Math.round(wordCount / timeTaken);
+
+  // Count character errors
+  let errors = 0;
+  for (let i = 0; i < Math.min(userText.length, originalText.length); i++) {
+    if (userText[i] !== originalText[i]) errors++;
+  }
+  errors += Math.abs(userText.length - originalText.length);
+
+  document.getElementById('results').innerHTML =
+    `WPM: ${wpm} <br> Errors: ${errors}`;
+}
+
+// Event listeners
+document.getElementById('startBtn').addEventListener('click', () => {
+  showParagraph();
+  document.getElementById('userInput').value = '';
+  document.getElementById('results').textContent = '';
+  document.getElementById('userInput').disabled = false;
+  document.getElementById('finishBtn').disabled = false;
+  document.getElementById('userInput').focus();
+  startTime = new Date();
+});
+
+document.getElementById('finishBtn').addEventListener('click', () => {
+  endTime = new Date();
+  calculateResults();
+  document.getElementById('userInput').disabled = true;
+  document.getElementById('finishBtn').disabled = true;
+});
+</script>
+
+</body>
+</html>
